@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self Security Services — Fractional CISO for Startups</title>
+  <meta name="description" content="Jacob Self, CISSP · CISA · CRISC. Fractional CISO helping seed and Series A SaaS companies achieve SOC 2 and manage security risk. Specialized in agentic AI security.">
+  <meta property="og:title" content="Self Security Services — Fractional CISO for Startups">
+  <meta property="og:description" content="Fractional CISO helping seed and Series A SaaS companies get SOC 2 and manage security risk. Specialized in agentic AI security.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://selfsecurityservices.com">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #0a0a0a;
+      --surface:     #111111;
+      --surface-2:   #161616;
+      --border:      #1f1f1f;
+      --border-2:    #2a2a2a;
+      --text:        #e2e2e2;
+      --text-muted:  #888;
+      --text-dim:    #555;
+      --accent:      #4ade80;
+      --accent-dim:  rgba(74, 222, 128, 0.1);
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      --max-w: 1100px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Nav ─────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      border-bottom: 1px solid transparent;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    nav.scrolled {
+      background: rgba(10, 10, 10, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-color: var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn-nav {
+      background: var(--accent) !important;
+      color: #0a0a0a !important;
+      font-weight: 600 !important;
+      padding: 8px 18px !important;
+      border-radius: 6px;
+      font-size: 14px !important;
+      transition: opacity 0.15s !important;
+    }
+    .btn-nav:hover { opacity: 0.85; color: #0a0a0a !important; }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--text);
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+      margin: 5px 0;
+      border-radius: 2px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    /* ─── Layout helpers ──────────────────────── */
+    section { padding: 96px 24px; }
+    .container { max-width: var(--max-w); margin: 0 auto; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #f0f0f0;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 52px;
+      line-height: 1.65;
+    }
+
+    /* ─── Hero ────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 120px;
+      padding-bottom: 80px;
+    }
+    .hero-content { max-width: 680px; }
+    h1 {
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #f5f5f5;
+      margin-bottom: 24px;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 580px;
+      margin-bottom: 40px;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0a0a;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 15px;
+      padding: 12px 22px;
+      border-radius: 6px;
+      border: 1px solid var(--border-2);
+      text-decoration: none;
+      transition: border-color 0.15s, color 0.15s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: #555; color: #f5f5f5; }
+    .credentials {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .credential {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .credential-dot {
+      color: var(--text-dim);
+      margin: 0 8px;
+      font-size: 11px;
+    }
+
+    /* ─── Who I Help ──────────────────────────── */
+    #who { background: var(--surface); }
+    .who-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .who-card {
+      background: var(--surface);
+      padding: 32px;
+      border-right: 1px solid var(--border);
+    }
+    .who-card:last-child { border-right: none; }
+    .who-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--accent-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .who-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .who-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #f0f0f0;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .who-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ─── Services ────────────────────────────── */
+    #services { background: var(--bg); }
+    .service-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .service-card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #f0f0f0;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .service-tagline {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.55;
+      font-style: italic;
+    }
+    .service-bullets {
+      list-style: none;
+      flex: 1;
+      margin-bottom: 28px;
+    }
+    .service-bullets li {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .service-bullets li:last-child { border-bottom: none; }
+    .service-bullets li::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .service-outcome {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 11px 14px;
+      background: var(--accent-dim);
+      border-radius: 6px;
+      border: 1px solid rgba(74, 222, 128, 0.15);
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+    }
+    .service-outcome::before { content: '→'; margin-right: 8px; flex-shrink: 0; }
+
+    /* ─── About ───────────────────────────────── */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .about-bio p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.78;
+    }
+    .about-bio p + p { margin-top: 18px; }
+    .differentiators {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .diff-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .diff-card h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f0f0f0;
+      margin-bottom: 8px;
+      letter-spacing: -0.005em;
+    }
+    .diff-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── Contact ─────────────────────────────── */
+    #contact { background: var(--bg); }
+    .contact-inner { max-width: 560px; }
+    .contact-inner h2 { margin-bottom: 16px; }
+    .contact-body {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .contact-email {
+      font-size: 15px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .contact-email:hover { color: var(--accent); }
+
+    /* ─── Footer ──────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      background: var(--bg);
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .footer-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .footer-creds {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0.03em;
+    }
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .footer-email {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-email:hover { color: var(--accent); }
+    .footer-copy { font-size: 12px; color: var(--text-dim); }
+
+    /* ─── Responsive ──────────────────────────── */
+    @media (max-width: 900px) {
+      .who-cards { grid-template-columns: 1fr; }
+      .who-card { border-right: none; border-bottom: 1px solid var(--border); }
+      .who-card:last-child { border-bottom: none; }
+      .service-cards { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .differentiators { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 72px 20px; }
+      #hero { padding-top: 100px; }
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 64px; left: 0; right: 0;
+        background: rgba(10, 10, 10, 0.97);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 24px;
+        gap: 4px;
+        border-bottom: 1px solid var(--border);
+        list-style: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; padding: 10px 0; font-size: 15px; }
+      .btn-nav { margin-top: 8px; padding: 10px 0 !important; }
+      .nav-toggle { display: block; }
+      .hero-ctas { flex-direction: column; }
+      .differentiators { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-right { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── Navigation ─────────────────────────────── -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Self Security Services</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <!-- Replace #contact with your Calendly URL -->
+      <li><a href="#contact" class="btn-nav">Book a Call</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ─── Hero ───────────────────────────────────── -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Fractional CISO for Seed and Series A Companies.</h1>
+      <p class="hero-sub">SOC 2, security programs, and AI governance for startups — from someone who's been the auditor, the practitioner, and the builder.</p>
+      <div class="hero-ctas">
+        <a href="#services" class="btn-primary">View Services</a>
+        <!-- Replace #contact with your Calendly URL -->
+        <a href="#contact" class="btn-secondary">Book a Call</a>
+      </div>
+      <div class="credentials">
+        <span class="credential">CISSP</span>
+        <span class="credential-dot">·</span>
+        <span class="credential">CISA</span>
+        <span class="credential-dot">·</span>
+        <span class="credential">CRISC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Who I Help ─────────────────────────────── -->
+<section id="who">
+  <div class="container">
+    <div class="section-label">Who I Help</div>
+    <h2>Built for companies at the security starting line.</h2>
+    <p class="section-desc">I work with founders who know they need to take security seriously — and need someone who can own it.</p>
+    <div class="who-cards">
+
+      <div class="who-card">
+        <div class="who-icon">
+          <!-- Layers icon -->
+          <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <h3>Seed / Series A SaaS</h3>
+        <p>First SOC 2 Type II, building a security program from scratch. You need someone who's done this before and knows what auditors actually look for.</p>
+      </div>
+
+      <div class="who-card">
+        <div class="who-icon">
+          <!-- Shield icon -->
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Growth-Stage Companies</h3>
+        <p>Ongoing compliance, vendor risk management, and continuous SOC 2 surveillance. Keep your security program current as your company scales.</p>
+      </div>
+
+      <div class="who-card">
+        <div class="who-icon">
+          <!-- Circuit/AI icon -->
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+        </div>
+        <h3>Agentic AI Companies</h3>
+        <p>Enterprise buyer security questionnaires, AI governance, and threat modeling for agentic pipelines. I've seen these questions from every angle — as a builder, an auditor, and the person writing the responses.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── Services ───────────────────────────────── -->
+<section id="services">
+  <div class="container">
+    <div class="section-label">Services</div>
+    <h2>Three ways to engage.</h2>
+    <p class="section-desc">Depending on where you are and what you need.</p>
+    <div class="service-cards">
+
+      <div class="service-card">
+        <div class="service-tag">SOC 2</div>
+        <h3>SOC 2 Readiness &amp; Audit Support</h3>
+        <p class="service-tagline">From gap assessment to Type II attestation — including auditor liaison.</p>
+        <ul class="service-bullets">
+          <li>Initial gap assessment against SOC 2 Trust Service Criteria</li>
+          <li>Policy and control documentation buildout</li>
+          <li>Evidence collection process design and automation guidance</li>
+          <li>Auditor selection support and relationship management</li>
+          <li>Point of contact throughout fieldwork and findings remediation</li>
+        </ul>
+        <div class="service-outcome">Controls built. Evidence ready. Auditor engaged.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-tag">Retainer</div>
+        <h3>Fractional CISO Retainer</h3>
+        <p class="service-tagline">Ongoing security program ownership for companies without a full-time CISO.</p>
+        <ul class="service-bullets">
+          <li>Security questionnaire ownership and response (enterprise sales unblocked)</li>
+          <li>Vendor risk management and third-party assessment</li>
+          <li>Policy maintenance and annual review</li>
+          <li>Incident response planning and tabletop exercises</li>
+          <li>Board / investor-level security reporting</li>
+          <li>Ongoing SOC 2 surveillance and continuous compliance</li>
+        </ul>
+        <div class="service-outcome">A security program that scales with your company</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-tag">AI Security</div>
+        <h3>AI Security &amp; Compliance</h3>
+        <p class="service-tagline">Purpose-built for companies developing or deploying agentic AI systems.</p>
+        <ul class="service-bullets">
+          <li>Threat modeling for agentic AI pipelines and LLM-integrated architectures</li>
+          <li>SOC 2 scoping for AI service providers</li>
+          <li>AI Governance program design: data classification, acquisition standards, review processes</li>
+          <li>Security review for embedded AI features and purchased AI tooling</li>
+          <li>SBOM analysis and supply chain controls for AI/ML dependencies</li>
+          <li>Security narrative for enterprise buyer questionnaires and investor diligence</li>
+        </ul>
+        <div class="service-outcome">Enterprise-ready security posture for AI companies</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── About ───────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About</div>
+    <h2>The background behind the work.</h2>
+    <div class="about-grid">
+      <div class="about-bio">
+        <p>Ten years in security compliance and risk management. I started as an auditor — SOC 1, SOC 2, HITRUST, SOX — which means I know exactly what auditors look for, and more importantly, what they don't.</p>
+        <p>I've spent the years since building security programs inside growth-stage SaaS companies, which means I know what actually works in practice versus what looks good on paper.</p>
+        <p>I'm also an active AI builder — developing AI-native security tooling — which means I understand agentic systems from the inside.</p>
+        <p>CISSP, CISA, CRISC.</p>
+      </div>
+      <div class="differentiators">
+        <div class="diff-card">
+          <h4>Auditor background</h4>
+          <p>Started in public accounting on SOC, HITRUST, and SOX engagements. I know what auditors look for because I was one.</p>
+        </div>
+        <div class="diff-card">
+          <h4>Practitioner experience</h4>
+          <p>Built security programs inside growth-stage SaaS companies. I know what actually works in practice.</p>
+        </div>
+        <div class="diff-card">
+          <h4>Active AI builder</h4>
+          <p>I build AI-native security tooling, so I understand agentic systems from the inside — not just as a compliance framework.</p>
+        </div>
+        <div class="diff-card">
+          <h4>CISSP · CISA · CRISC</h4>
+          <p>Security management, audit, and risk — the three disciplines that come up in every engagement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Contact ─────────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="section-label">Contact</div>
+      <h2>Let's Talk</h2>
+      <p class="contact-body">I take on a small number of engagements at a time. If you're building a SaaS company and need a security partner who can get you to SOC 2 and keep you there — reach out.</p>
+      <div class="contact-actions">
+        <!-- Replace #contact with your Calendly URL when ready -->
+        <a href="#contact" class="btn-primary">Book a Call</a>
+        <a href="mailto:jacob@selfsecurityservices.com" class="contact-email">jacob@selfsecurityservices.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ─────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-name">Self Security Services LLC</span>
+      <span class="footer-creds">Jacob Self &middot; CISSP &middot; CISA &middot; CRISC</span>
+    </div>
+    <div class="footer-right">
+      <a href="mailto:jacob@selfsecurityservices.com" class="footer-email">jacob@selfsecurityservices.com</a>
+      <span class="footer-copy">&copy; 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav background on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // Mobile menu toggle
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  // Close mobile menu on any nav link click
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', false);
+    });
+  });
+</script>
+
+</body>
+</html>
